@@ -3,7 +3,8 @@
 纯前端工具：检测并改写中文文本里的 AI 写作痕迹，让文字更自然。
 
 规则参考 [Humanizer-zh](https://github.com/op7418/Humanizer-zh) 与 Wikipedia *Signs of AI writing*。用于提升写作自然度，而非对抗检测器。
-# 线上访问 https://delete-ai-tatse.netlify.app/
+# 线上访问 
+https://delete-ai-tatse.netlify.app/
 ## 功能
 
 - **检测痕迹**：对照 24 类常见 AI 写法（内容、语言、风格、交流、填充）打分并列出命中处
