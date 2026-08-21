@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>去 AI 味 · Humanizer-zh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <p class="brand-mark">去 AI 味</p>
+        <p class="brand-sub">基于 <a href="https://github.com/op7418/Humanizer-zh" target="_blank" rel="noopener">Humanizer-zh</a> · 检测并改写 24 种 AI 写作痕迹</p>
+      </div>
+      <nav class="header-actions">
+        <button type="button" class="btn ghost" id="btn-guide" aria-expanded="false">规则说明</button>
+        <button type="button" class="btn ghost" id="btn-settings" aria-expanded="false">API 设置</button>
+      </nav>
+    </header>
+
+    <section class="hero-line" aria-hidden="true">
+      <span>识别 · 改写 · 还原文气</span>
+    </section>
+
+    <main class="workspace">
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <h2>原文</h2>
+          <div class="panel-tools">
+            <button type="button" class="btn text" id="btn-sample">填入示例</button>
+            <button type="button" class="btn text" id="btn-clear">清空</button>
+          </div>
+        </div>
+        <textarea id="input" placeholder="粘贴需要去 AI 味的文本……" spellcheck="false"></textarea>
+        <div class="panel-foot">
+          <span id="input-stats">0 字</span>
+        </div>
+      </section>
+
+      <aside class="actions">
+        <button type="button" class="btn primary" id="btn-detect">检测痕迹</button>
+        <button type="button" class="btn accent" id="btn-rewrite">一键改写</button>
+        <button type="button" class="btn ghost" id="btn-prompt">复制提示词</button>
+        <p class="hint" id="mode-hint">本地规则改写；配置 API 后可调用大模型精修</p>
+      </aside>
+
+      <section class="panel output-panel">
+        <div class="panel-head">
+          <h2>改写结果</h2>
+          <div class="panel-tools">
+            <button type="button" class="btn text" id="btn-copy" disabled>复制</button>
+          </div>
+        </div>
+        <textarea id="output" placeholder="改写结果会显示在这里……" spellcheck="false" readonly></textarea>
+        <div class="panel-foot">
+          <span id="output-stats">0 字</span>
+          <span id="status" class="status"></span>
+        </div>
+      </section>
+    </main>
+
+    <section class="results" id="results" hidden>
+      <div class="results-head">
+        <h2>检测报告</h2>
+        <p id="score-summary"></p>
+      </div>
+      <div class="score-grid" id="score-grid"></div>
+      <div class="match-list" id="match-list"></div>
+      <div class="change-log" id="change-log" hidden>
+        <h3>本次改写说明</h3>
+        <ul id="change-items"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>核心规则译自 <a href="https://github.com/op7418/Humanizer-zh" target="_blank" rel="noopener">Humanizer-zh</a>，参考 Wikipedia: Signs of AI writing。本工具用于提升写作自然度，而非欺骗检测器。</p>
+    </footer>
+  </div>
+
+  <dialog id="guide-dialog" class="sheet">
+    <form method="dialog" class="sheet-inner">
+      <header>
+        <h2>24 种 AI 写作痕迹</h2>
+        <button type="submit" class="btn icon" aria-label="关闭">×</button>
+      </header>
+      <div class="sheet-body" id="guide-body"></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="sheet">
+    <form method="dialog" class="sheet-inner">
+      <header>
+        <h2>API 设置（可选）</h2>
+        <button type="submit" class="btn icon" aria-label="关闭">×</button>
+      </header>
+      <div class="sheet-body settings-form" onclick="event.stopPropagation()">
+        <p class="settings-note">填写后，「一键改写」会优先调用兼容 OpenAI 的接口，并用 Humanizer-zh 规则精修。密钥只保存在本机浏览器。</p>
+        <label>
+          API Base URL
+          <input type="url" id="api-base" placeholder="https://api.openai.com/v1" />
+        </label>
+        <label>
+          API Key
+          <input type="password" id="api-key" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <label>
+          模型
+          <input type="text" id="api-model" placeholder="gpt-4o-mini" />
+        </label>
+        <div class="settings-actions">
+          <button type="button" class="btn ghost" id="btn-clear-api">清除</button>
+          <button type="button" class="btn primary" id="btn-save-api">保存</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
